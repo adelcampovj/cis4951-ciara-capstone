@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+
+# Do not accidentally commit sponsor/raw capture data.
+data/ciara/
+*.pcapng
+
+# Keep the controlled Sprint 1 fixture, but ignore other PCAPs by default.
+*.pcap
+!data/synthetic/sprint1_scan_like.pcap

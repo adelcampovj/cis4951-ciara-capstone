@@ -1,0 +1,353 @@
+{
+  "episode": {
+    "start_timestamp": 1789783027.789592,
+    "end_timestamp": 1789783029.079592,
+    "duration_seconds": 1.29,
+    "packets_parsed": 38,
+    "flow_count": 31,
+    "total_bytes": 2052,
+    "unique_src_ips": 3,
+    "unique_dst_ips": 2,
+    "unique_src_ports": 32,
+    "unique_dst_ports": 32,
+    "protocol_counts": {
+      "TCP": 38
+    },
+    "tcp_flag_counts": {
+      "SYN": 32,
+      "ACK": 7,
+      "PSH": 2,
+      "FIN": 2
+    },
+    "packets_per_second": 29.457,
+    "bytes_per_second": 1590.698
+  },
+  "flow_summaries": [
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.10",
+      "endpoint_a_port": 51515,
+      "endpoint_b_ip": "10.0.0.20",
+      "endpoint_b_port": 443,
+      "duration_seconds": 0.14,
+      "packet_count": 8,
+      "byte_count": 432
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1000,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40000,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1001,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40001,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1002,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40002,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1003,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40003,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1004,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40004,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1005,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40005,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1006,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40006,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1007,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40007,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1008,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40008,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1009,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40009,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1010,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40010,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1011,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40011,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1012,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40012,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1013,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40013,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1014,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40014,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1015,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40015,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1016,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40016,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1017,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40017,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1018,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40018,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1019,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40019,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1020,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40020,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1021,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40021,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1022,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40022,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1023,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40023,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1024,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40024,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1025,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40025,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1026,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40026,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1027,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40027,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1028,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40028,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    },
+    {
+      "protocol": "TCP",
+      "endpoint_a_ip": "10.0.0.20",
+      "endpoint_a_port": 1029,
+      "endpoint_b_ip": "10.0.0.50",
+      "endpoint_b_port": 40029,
+      "duration_seconds": 0.0,
+      "packet_count": 1,
+      "byte_count": 54
+    }
+  ],
+  "label": "TCP_SCAN_LIKE",
+  "evidence": [
+    "Source 10.0.0.50 contacted 30 unique destination ports on 10.0.0.20.",
+    "Observed 30 SYN packets without the ACK flag from that source to that destination.",
+    "Sprint 1 rule threshold: at least 20 SYN packets and at least 20 unique destination ports."
+  ],
+  "rule": "TCP_SCAN_LIKE if one src/dst pair has >=20 SYN-without-ACK packets and >=20 unique destination ports",
+  "limitations": [
+    "Sprint 1 walking skeleton only; the rule is intentionally simple.",
+    "Classic Ethernet/IPv4 PCAP is supported; PCAPNG and CIARA-specific INT decoding are not implemented yet.",
+    "The real CIARA telemetry PCAP is still required to validate encapsulation and telemetry fields."
+  ],
+  "capture": "data/synthetic/sprint1_scan_like.pcap",
+  "raw_packets_read": 38
+}
+
+Saved JSON output to sprint1_output.json
