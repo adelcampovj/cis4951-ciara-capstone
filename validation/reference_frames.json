@@ -1,0 +1,35 @@
+{
+  "description": "Deterministic CIARA reference frames for Lua-parity validation. Frame numbers and selection criteria only; no sponsor-derived field values.",
+  "pcap_filename": "student_sample_50000.pcap",
+  "pcap_sha256": "8ccad8eb92c84ff3f0f53224757dd85373d574f9bf1b57079485ccf283cfd9a0",
+  "selection_rule": "For each criterion, the FIRST frame in file order that satisfies it. Re-derive with tools/select_reference_frames.py.",
+  "frames": [
+    {"frame_number": 1, "criteria": [
+      "C01 first telemetry frame with a fully decoded INT hop",
+      "C02 first inner TCP with data offset = 20 bytes",
+      "C11 first report from reporting switch #1 (first-appearance order)"]},
+    {"frame_number": 2, "criteria": [
+      "C03 first inner TCP with data offset > 20 bytes (tests Lua fixed TCP+20 rule)"]},
+    {"frame_number": 3, "criteria": [
+      "C04 first inner UDP",
+      "C08 first frame Wireshark marks malformed (built-in inner payload dissectors; Phase 1 tshark criterion)"]},
+    {"frame_number": 10, "criteria": [
+      "C06b first frame where declared inner IPv4 Total Length equals captured inner IPv4 bytes"]},
+    {"frame_number": 13, "criteria": [
+      "C05 first frame whose INT bytes extend past the declared outer IPv4/UDP end",
+      "C06 first frame with captured bytes beyond the declared inner IPv4 end"]},
+    {"frame_number": 16, "criteria": [
+      "C12 first report from reporting switch #2"]},
+    {"frame_number": 1926, "criteria": [
+      "C07 first frame whose INT hop switch ID differs from the report switch ID",
+      "C10 first frame whose capture timestamp is earlier than the previous frame",
+      "C13 first report from reporting switch #3"]},
+    {"frame_number": 19066, "criteria": [
+      "C09 first inner IPv4 fragment (MF set or non-zero fragment offset)"]}
+  ],
+  "collapsed_criteria": [
+    "Distinct instruction bitmaps: only one value exists in this capture, covered by frame 1.",
+    "Distinct Hop ML values: only one value exists in this capture, covered by frame 1.",
+    "Malformed/truncated INT: none exist under Lua rules in this capture; length and ordering anomalies are used as edge cases instead."
+  ]
+}

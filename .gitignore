@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 venv/
 .env
@@ -12,3 +13,19 @@ data/ciara/
 # Keep the controlled Sprint 1 fixture, but ignore other PCAPs by default.
 *.pcap
 !data/synthetic/sprint1_scan_like.pcap
+
+# Product Owner reference dissector is local-only until commit is approved.
+int_extension_fullframe_v7.lua
+
+# Raw sponsor-derived validation exports and local anonymization material.
+# Raw outputs are written OUTSIDE the repo (CIARA_LOCAL_OUT); these patterns
+# are a second line of defence if someone points the tools at the repo.
+local_outputs/
+validation_outputs/
+validation/local/
+*.tsv
+*_raw.csv
+*_raw.json
+*.key
+anonymization_key*
+token_map*

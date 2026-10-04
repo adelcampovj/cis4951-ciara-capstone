@@ -32,8 +32,24 @@ The JSON output also includes the evidence that caused the rule to trigger.
 - Supports classic PCAP with Ethernet and IPv4.
 - Basic VLAN tags are supported.
 - PCAPNG is not implemented yet.
-- CIARA-specific INT/telemetry decoding is not implemented yet because the real sample PCAP has not been received.
+- The Sprint 1 walking skeleton is frozen and does not decode CIARA telemetry; on the CIARA capture it only sees the outer UDP/5900 transport. Use the Sprint 2 decoder below.
 - The Sprint 1 labeling rule is intentionally simple and should not be treated as a production IDS rule or final classifier.
+
+## Sprint 2: CIARA INT decoder
+
+`src/ciara/int_decoder.py` decodes CIARA telemetry reports (outer Ethernet/VLAN/IPv4/UDP 5900,
+16-byte report, inner Ethernet/IPv4/TCP|UDP, INT shim, metadata and hop stack). It mirrors the
+Product Owner Wireshark Lua dissector and has been validated against it field by field. Scope
+and evidence: [docs/sprint-2/CIARA_PCAP_VALIDATION.md](docs/sprint-2/CIARA_PCAP_VALIDATION.md).
+
+```bash
+py -3.12 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt
+.venv/Scripts/python -m pytest -q
+```
+
+Sponsor-data tests and validation tools read `CIARA_PCAP`, `CIARA_LUA` and `CIARA_LOCAL_OUT`, and
+skip cleanly when those are not set. No flow construction, labeling or deduplication exists yet.
 
 ## Data handling
 
