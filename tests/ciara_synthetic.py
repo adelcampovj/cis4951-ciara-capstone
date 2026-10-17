@@ -8,6 +8,8 @@ from __future__ import annotations
 import socket
 import struct
 
+from ciara.packet_record import NormalizedPacket
+
 MAC_A, MAC_B = bytes.fromhex("020000000001"), bytes.fromhex("020000000002")
 REPORT_SWITCH = 0x0A0B0C0D
 HOP_SWITCH = 0x00000011
@@ -40,18 +42,20 @@ def int_block(shim_len_words=9, hop_ml=6, bitmap=0xFC, hops=None, remaining=9, d
 def build_frame(*, outer_vlans=((0x8100, 10),), inner_vlans=((0x8100, 20),), inner_ethertype=0x0800,
                 inner_proto=6, tcp_doff_words=5, tcp_flags=0x010, int_bytes=None, payload=b"",
                 report_word0=bytes([0x14, 0x00, 0x00, 0x40]), udp_dst=5900,
-                outer_len_adjust=-4, inner_ip_total=None) -> bytes:
+                outer_len_adjust=-4, inner_ip_total=None, inner_src="192.0.2.1",
+                inner_dst="198.51.100.2", sport=None, dport=None, ip_ident=0x1234) -> bytes:
     int_bytes = int_block() if int_bytes is None else int_bytes
     if inner_proto == 6:
-        l4 = struct.pack("!HHIIBBHHH", 40001, 443, 0x01020304, 0x05060708, tcp_doff_words << 4,
-                         tcp_flags, 512, 0xBEEF, 0)
+        l4 = struct.pack("!HHIIBBHHH", sport or 40001, dport or 443, 0x01020304, 0x05060708,
+                         tcp_doff_words << 4, tcp_flags, 512, 0xBEEF, 0)
     elif inner_proto == 17:
-        l4 = struct.pack("!HHHH", 40100, 53, 8 + len(int_bytes) + len(payload), 0xCAFE)
+        l4 = struct.pack("!HHHH", sport or 40100, dport or 53, 8 + len(int_bytes) + len(payload), 0xCAFE)
     else:
         l4 = bytes(8)
     l3_payload = l4 + int_bytes + payload
     total = 20 + len(l3_payload) if inner_ip_total is None else inner_ip_total
-    inner = eth(inner_vlans, inner_ethertype) + ipv4(total, inner_proto, "192.0.2.1", "198.51.100.2") + l3_payload
+    inner = eth(inner_vlans, inner_ethertype) + ipv4(total, inner_proto, inner_src, inner_dst,
+                                                    ident=ip_ident) + l3_payload
     report = report_word0 + struct.pack("!III", REPORT_SWITCH, 77, 5000)
     udp_payload = report + inner
     declared_ip = 20 + 8 + len(udp_payload) + outer_len_adjust
@@ -59,11 +63,35 @@ def build_frame(*, outer_vlans=((0x8100, 10),), inner_vlans=((0x8100, 20),), inn
             + struct.pack("!HHHH", 40000, udp_dst, declared_ip - 20, 0) + udp_payload)
 
 
-def write_pcap(path, frames, magic=b"\x4d\x3c\xb2\xa1", linktype=1) -> None:
+def write_pcap(path, frames, magic=b"\x4d\x3c\xb2\xa1", linktype=1, times=None) -> None:
+    """``times``: optional (seconds, fraction) per frame; default one second apart."""
     out = magic + struct.pack("<HHiIII", 2, 4, 0, 0, 65535, linktype)
     for n, data in enumerate(frames):
-        out += struct.pack("<IIII", 1_700_000_000 + n, n, len(data), len(data)) + data
+        sec, frac = times[n] if times else (1_700_000_000 + n, n)
+        out += struct.pack("<IIII", sec, frac, len(data), len(data)) + data
     path.write_bytes(out)
+
+
+def normalized(t_ns, src="192.0.2.1", sport=40001, dst="198.51.100.2", dport=443, *, proto=6,
+               flags=0x010, ip_len=60, captured_len=None, frame=None, ip_id=1, seq=None, ack=None,
+               report_switch=REPORT_SWITCH, latency=1391, mf=0, frag_offset=0,
+               status="PASS") -> NormalizedPacket:
+    """A NormalizedPacket as the decoder would produce it (Sprint 3 flow/feature tests)."""
+    tcp = proto == 6
+    return NormalizedPacket(
+        frame_number=frame, capture_time_ns=t_ns, parse_status=status, parse_reason="OK",
+        inner_src_ip=src, inner_dst_ip=dst, inner_protocol=proto,
+        inner_src_port=sport, inner_dst_port=dport, inner_tcp_flags=flags if tcp else None,
+        inner_ip_id=ip_id, inner_ttl=64, inner_tcp_seq=seq if tcp else None,
+        inner_tcp_ack=ack if tcp else None, inner_l4_checksum=0,
+        captured_frame_len=200, inner_ipv4_captured_len=ip_len if captured_len is None else captured_len,
+        inner_ipv4_total_length_declared=ip_len, inner_udp_length_declared=None if tcp else ip_len - 20,
+        inner_tcp_data_offset_bytes=20 if tcp else None,
+        report_switch_id=report_switch, report_sequence_number=1, report_ingress_timestamp=1,
+        int_hop_count=1, first_hop_switch_id=HOP_SWITCH, first_hop_latency_lua=latency,
+        first_hop_latency_onwire=0xFFFFFFFF,
+        inner_ip_more_fragments=mf, inner_ip_fragment_offset=frag_offset,
+    )
 
 
 def edge_case_frames() -> dict[str, bytes]:

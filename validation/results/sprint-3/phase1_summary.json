@@ -1,0 +1,147 @@
+{
+  "frames_read": 50000,
+  "decoder_status": {
+    "PASS/OK": 50000
+  },
+  "capture_span_s": 1.003791199,
+  "packets_eligible_for_flows": 50000,
+  "packets_excluded": {},
+  "flows": 15453,
+  "flows_by_protocol": {
+    "TCP": 10378,
+    "UDP": 5075
+  },
+  "flows_by_end_reason": {
+    "END_OF_CAPTURE": 15453
+  },
+  "flows_by_direction_basis": {
+    "FIRST_SEEN": 14006,
+    "TCP_SYN": 1118,
+    "TCP_SYN_ACK": 329
+  },
+  "single_packet_flows": 10670,
+  "flows_without_bwd_packets": 13166,
+  "flows_with_repeated_reports": 629,
+  "reports_repeated_total": 4528,
+  "flows_reported_by_multiple_switches": 149,
+  "inner_truncated_copies_total": 42580,
+  "flow_packets_quantiles": {
+    "p0": 1,
+    "p50": 1,
+    "p90": 5,
+    "p99": 39,
+    "p100": 347
+  },
+  "flow_bytes_ip_declared_quantiles": {
+    "p0": 64,
+    "p50": 344,
+    "p90": 6144,
+    "p99": 49152,
+    "p100": 391259
+  },
+  "flow_duration_s_quantiles": {
+    "p0": 0.0,
+    "p50": 0.0,
+    "p90": 0.507637758,
+    "p99": 0.91532881,
+    "p100": 1.002619821
+  },
+  "groups": {
+    "src_host": {
+      "groups": 6114,
+      "windows": 1,
+      "flows_per_group_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 4,
+        "p99": 21,
+        "p100": 286
+      },
+      "unique_dst_ports_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 3,
+        "p99": 12,
+        "p100": 225
+      },
+      "unique_dst_ips_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 3,
+        "p99": 15,
+        "p100": 212
+      },
+      "entropy_dst_ports_bits_quantiles": {
+        "p0": 0.0,
+        "p50": 0.0,
+        "p90": 1.584962500721156,
+        "p99": 3.4594316186372973,
+        "p100": 7.811329404893064
+      }
+    },
+    "dst_host": {
+      "groups": 6445,
+      "windows": 1,
+      "flows_per_group_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 3,
+        "p99": 19,
+        "p100": 343
+      },
+      "unique_dst_ports_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 2,
+        "p99": 14,
+        "p100": 342
+      },
+      "unique_dst_ips_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 1,
+        "p100": 1
+      },
+      "entropy_dst_ports_bits_quantiles": {
+        "p0": 0.0,
+        "p50": 0.0,
+        "p90": 0.6500224216483541,
+        "p99": 3.807354922057604,
+        "p100": 8.416233862382725
+      }
+    },
+    "host_pair": {
+      "groups": 11861,
+      "windows": 1,
+      "flows_per_group_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 2,
+        "p99": 6,
+        "p100": 48
+      },
+      "unique_dst_ports_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 2,
+        "p99": 5,
+        "p100": 48
+      },
+      "unique_dst_ips_quantiles": {
+        "p0": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 2,
+        "p100": 2
+      },
+      "entropy_dst_ports_bits_quantiles": {
+        "p0": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p99": 2.2516291673878226,
+        "p100": 5.584962500721156
+      }
+    }
+  }
+}

@@ -29,3 +29,9 @@ validation/local/
 *.key
 anonymization_key*
 token_map*
+
+# Sprint 3 Phase I row-level outputs (anonymized but sponsor-derived, local only).
+# Sanitized aggregates live in validation/results/sprint-3/phase1_* and are kept.
+phase1/
+flows.csv
+groups_*.csv

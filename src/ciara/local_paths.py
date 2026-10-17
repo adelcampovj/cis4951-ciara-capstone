@@ -63,6 +63,20 @@ def raw_output_dir(allow_unsafe: bool = False) -> Path:
     return p
 
 
+def assert_local_only(p: Path, what: str) -> Path:
+    """Refuse a sensitive location inside the repository or a cloud-synced folder.
+
+    The message names the role (``what``), never the path, so errors are safe
+    to show in shared logs.
+    """
+    p = Path(p).expanduser().resolve()
+    if _inside(p, REPO_ROOT):
+        raise LocalPathError(f"{what} must be outside the repository.")
+    if is_synced_location(p):
+        raise LocalPathError(f"{what} appears to be inside a cloud-synced folder.")
+    return p
+
+
 def tshark_executable() -> Path:
     explicit = os.environ.get("CIARA_TSHARK")
     candidates = [explicit, shutil.which("tshark"), r"C:\Program Files\Wireshark\tshark.exe"]

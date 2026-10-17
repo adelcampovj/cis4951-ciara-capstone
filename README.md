@@ -49,7 +49,25 @@ py -3.12 -m venv .venv
 ```
 
 Sponsor-data tests and validation tools read `CIARA_PCAP`, `CIARA_LUA` and `CIARA_LOCAL_OUT`, and
-skip cleanly when those are not set. No flow construction, labeling or deduplication exists yet.
+skip cleanly when those are not set.
+
+## Sprint 3: Phase I data processing
+
+`PCAP -> validated decoder -> bidirectional flows -> flow + group features -> anonymized CSV/JSON`
+
+```powershell
+$env:CIARA_PCAP      = 'C:\CIARA_local\data\student_sample_50000.pcap'
+$env:CIARA_LOCAL_OUT = 'C:\CIARA_local\validation_outputs'
+$env:CIARA_ANON_KEY  = 'C:\CIARA_local\keys\anonymization_key.hex'
+.venv/Scripts/python tools/run_phase1_pipeline.py --create-key --evidence-dir validation/results/sprint-3
+```
+
+Any classic Ethernet PCAP works with `--pcap`. Row-level outputs stay in `CIARA_LOCAL_OUT\phase1`
+(never in Git); only the sanitized summary goes to `validation/results/sprint-3/`. Design, feature
+definitions, results and limitations: [docs/sprint-3/PHASE1_DATA_PROCESSING.md](docs/sprint-3/PHASE1_DATA_PROCESSING.md);
+data protection and NIST SP 800-53 mapping: [docs/sprint-3/DATA_PROTECTION_NIST.md](docs/sprint-3/DATA_PROTECTION_NIST.md).
+
+No labeling (Phase II), no episodes and no deduplication are implemented.
 
 ## Data handling
 

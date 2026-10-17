@@ -1,0 +1,53 @@
+{
+  "pipeline_version": "sprint-3-phase1",
+  "code_sha256": "9581f64f22136c97621ce4c7c3765258a9964a7c8de4ef4ca182b088ccb9f89b",
+  "python": "3.12.10",
+  "input": {
+    "filename": "student_sample_50000.pcap",
+    "sha256": "8ccad8eb92c84ff3f0f53224757dd85373d574f9bf1b57079485ccf283cfd9a0",
+    "frames": 50000
+  },
+  "config": {
+    "idle_timeout_s": 120.0,
+    "active_timeout_s": 1800.0,
+    "window_s": null,
+    "group_by": [
+      "src_host",
+      "dst_host",
+      "host_pair"
+    ],
+    "write_raw": false
+  },
+  "anonymization": {
+    "method": "HMAC-SHA256, 48-bit truncated pseudonyms",
+    "key_fingerprint": "43036bf6e8317b9f"
+  },
+  "outputs": {
+    "flows.csv": {
+      "sha256": "e0fd36c4c7bbcd5f92e2557b635eb4600dbc0df872143f44bfdc35395d915e62",
+      "contains_raw_identifiers": false
+    },
+    "groups_src_host.csv": {
+      "sha256": "7b1f1f9503a946c0d2d818addc623af193edf401ae5571ce63b8690cf4484a4d",
+      "contains_raw_identifiers": false
+    },
+    "groups_dst_host.csv": {
+      "sha256": "d9eac912617a6f8eb5e31f6075bd2c1f8bc6040857f504d7d01166a7547f5b13",
+      "contains_raw_identifiers": false
+    },
+    "groups_host_pair.csv": {
+      "sha256": "b2f57489d1c92812da94d663875d239fbbd268e4cca4f0f22adc1033a5d4bf7a",
+      "contains_raw_identifiers": false
+    },
+    "summary.json": {
+      "sha256": "31378525cf78d84a1edf3fadf340e8a6e230f164ed11b27faf528284c2270846",
+      "contains_raw_identifiers": false
+    }
+  },
+  "counts": {
+    "flows": 15453,
+    "groups_src_host": 6114,
+    "groups_dst_host": 6445,
+    "groups_host_pair": 11861
+  }
+}

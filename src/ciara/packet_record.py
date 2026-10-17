@@ -1,5 +1,5 @@
 """Normalized packet representation: the boundary between CIARA decoding and
-future (Sprint 3) flow construction.
+Sprint 3 flow construction (``flows.py``).
 
 One record per telemetry report frame.  Deliberately:
   * no single ``packet_length`` -- each length concept is its own field;
@@ -46,6 +46,9 @@ class NormalizedPacket:
     first_hop_switch_id: int | None
     first_hop_latency_lua: int | None
     first_hop_latency_onwire: int | None
+    # Sprint 3 (flow building): fragment state decides whether L4 ports exist
+    inner_ip_more_fragments: int | None = None
+    inner_ip_fragment_offset: int | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -82,4 +85,6 @@ def to_normalized(d: DecodedFrame) -> NormalizedPacket:
         first_hop_switch_id=hop.switch_id if hop else None,
         first_hop_latency_lua=hop.hop_latency_lua if hop else None,
         first_hop_latency_onwire=hop.hop_latency_onwire if hop else None,
+        inner_ip_more_fragments=i.ip_more_fragments if i else None,
+        inner_ip_fragment_offset=i.ip_fragment_offset if i else None,
     )
