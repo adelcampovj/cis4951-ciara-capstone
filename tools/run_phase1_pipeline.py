@@ -93,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         pcap = args.pcap or sponsor_pcap()
+        if not Path(pcap).is_file():  # before any key or output is created; no path in the message
+            raise LocalPathError("Input PCAP file not found; check the --pcap path.")
         out = args.out or raw_output_dir() / "phase1"
         key_path = args.key or (Path(os.environ["CIARA_ANON_KEY"]) if os.environ.get("CIARA_ANON_KEY") else None)
         if key_path is None:

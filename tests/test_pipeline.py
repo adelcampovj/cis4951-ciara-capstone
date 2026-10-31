@@ -176,6 +176,15 @@ def test_cli_refuses_invalid_configuration_before_reading_data(capture, tmp_path
     assert not (tmp_path / "out").exists()
 
 
+def test_cli_refuses_a_missing_pcap_cleanly_before_creating_anything(tmp_path):
+    key, out = tmp_path / "keys" / "k.hex", tmp_path / "out"
+    r = _cli("--pcap", str(tmp_path / "secret-name" / "missing.pcap"), "--out", str(out), "--key", str(key),
+             "--create-key")
+    assert r.returncode == 2 and "REFUSED" in r.stderr and "Traceback" not in r.stderr
+    assert "secret-name" not in r.stderr  # names the role, not the path
+    assert not key.exists() and not out.exists()
+
+
 def test_cli_without_a_key_is_refused(capture, tmp_path):
     env = {k: v for k, v in __import__("os").environ.items() if k != "CIARA_ANON_KEY"}
     r = _cli("--pcap", str(capture), "--out", str(tmp_path / "out"), env=env)
