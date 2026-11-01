@@ -1,0 +1,4 @@
+# CIARA Phase I processing tool: runtime requirements
+#
+# Python 3.12 (tested with 3.12.10). The tool uses ONLY the Python standard library,
+# so there are no third-party packages to install and nothing to run with pip.
