@@ -69,6 +69,30 @@ data protection and NIST SP 800-53 mapping: [docs/sprint-3/DATA_PROTECTION_NIST.
 
 No labeling (Phase II), no episodes and no deduplication are implemented.
 
+## Sprint 4: attack-pattern research
+
+Research on the attack patterns the labeling stage should recognize, and a proposed first set of
+labeling rules (design only; no labeling engine is implemented):
+[docs/sprint-4/ATTACK_PATTERN_RESEARCH.md](docs/sprint-4/ATTACK_PATTERN_RESEARCH.md).
+
+## Product Owner handoff (Phase I tool v1.0.1)
+
+`handoff/phase1_po/` holds the sources of the Phase I package for the Product Owners: user guide,
+output guide, data-protection notes and a synthetic demo. `build_package.py` builds the ZIP
+reproducibly from the committed code. Build and verification record:
+[handoff/phase1_po/HANDOFF_RECORD.md](handoff/phase1_po/HANDOFF_RECORD.md).
+
+## Sprint 5: Product Owner feedback
+
+Investigation and designs for the Product Owners' requests: missing feature values, links from
+flows to their group rows, and processing a folder of PCAP files. These are designs; none is
+implemented yet.
+
+- [docs/sprint-5/MISSING_VALUES_INVESTIGATION.md](docs/sprint-5/MISSING_VALUES_INVESTIGATION.md)
+- [docs/sprint-5/FLOW_GROUP_RELATIONSHIPS_DESIGN.md](docs/sprint-5/FLOW_GROUP_RELATIONSHIPS_DESIGN.md)
+- [docs/sprint-5/MULTI_PCAP_DESIGN.md](docs/sprint-5/MULTI_PCAP_DESIGN.md)
+- [docs/sprint-5/PO_FEEDBACK_IMPLEMENTATION_PLAN.md](docs/sprint-5/PO_FEEDBACK_IMPLEMENTATION_PLAN.md)
+
 ## Data handling
 
 Only controlled/synthetic traffic belongs in `data/synthetic/`. Sponsor-provided CIARA captures or ground-truth files should not be committed to a public repository or shared location unless explicitly authorized.
